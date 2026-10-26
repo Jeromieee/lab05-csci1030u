@@ -22,6 +22,20 @@ def main():
     #   header. Find the position of args.column within the header, then print every
     #   data row (its values joined by commas) whose value in that column equals
     #   args.value.
+    with open(args.filename, "r") as file:
+        reader = csv.reader(file)
+
+        # read the first row (header)
+        header = next(reader)
+
+        #Find position fo column
+        column_index = header.index(args.column)
+
+        #Check each data row
+        for row in reader:
+            if row[column_index] == args.value:
+                print(",".join(row))
+    
 
 
 if __name__ == "__main__":
